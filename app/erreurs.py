@@ -12,6 +12,7 @@ DEVISE_INCONNUE = "la devise est inconnue"
 
 
 DISTANCE_NEGATIVE = "la distance ne doit pas être négative"
+MASSE_NEGATIVE = "la masse ne doit pas être négative"
 
 TEMPERATURE_SOUS_ZERO_ABSOLU = "la température ne peut pas être inférieure au zéro absolu"
 

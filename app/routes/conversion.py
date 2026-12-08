@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 
-from app.outils.conversion import celsius_fahrenheit, euros_devise, km_miles
+from app.outils.conversion import celsius_fahrenheit, euros_devise, kg_livres, km_miles
+from app.reponse import repondre
 
 router = APIRouter(tags=["conversion"])
 
@@ -28,3 +29,8 @@ def route_celsius_fahrenheit(celsius: float):
         "celsius": celsius,
         "resultat": celsius_fahrenheit(celsius),
     }
+
+
+@router.get("/kg_livres/{kg}")
+def route_kg_livres(kg: float):
+    return repondre(kg_livres(kg))

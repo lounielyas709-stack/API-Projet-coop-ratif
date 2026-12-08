@@ -33,7 +33,7 @@ curl http://localhost:8000/sante
 |---|---|
 | math | `/factorielle/{n}`, `/est_premier/{n}`, `/pgcd/{a}/{b}` |
 | texte | `/est_palindrome?texte=`, `/compter_voyelles?texte=`, `/inverser?texte=` |
-| conversion | `/celsius_fahrenheit/{celsius}`, `/km_miles/{km}`, `/euros_devise/{montant}?devise=USD` |
+| conversion | `/celsius_fahrenheit/{celsius}`, `/km_miles/{km}`, `/kg_livres/{kg}`, `/euros_devise/{montant}?devise=USD` |
 | validation | `/email_valide?email=`, `/mdp_robuste?mdp=`, `/code_postal?code=` |
 
 Toutes les réponses ont le même format, erreurs comprises : `{"resultat": ..., "erreur": null, "version": "1.1.0"}`. En cas d'erreur, `resultat` vaut `null` et `erreur` contient le message. Le code HTTP reste le bon : 400 pour une entrée invalide, 404 pour une route inconnue.
