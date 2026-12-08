@@ -37,7 +37,7 @@ curl http://localhost:8000/sante
 | validation | `/email_valide?email=`, `/mdp_robuste?mdp=`, `/code_postal?code=` |
 | lot | `POST /lot` |
 
-`POST /lot` applique une opération à une liste de valeurs (100 au maximum). Chaque valeur a son propre résultat ou sa propre erreur, sans faire échouer le lot. Une opération inconnue renvoie 400.
+`POST /lot` applique une opération à une liste de valeurs (20 au maximum). Chaque valeur a son propre résultat ou sa propre erreur, sans faire échouer le lot. Une opération inconnue renvoie 400.
 
 ```bash
 curl -X POST http://localhost:8000/lot -H "Content-Type: application/json" \

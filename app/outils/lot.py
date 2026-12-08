@@ -7,7 +7,8 @@ from app.outils.math import est_premier, factorielle, fibonacci
 from app.outils.texte import compter_voyelles, est_palindrome, inverser
 from app.outils.validation import code_postal, email_valide
 
-LOT_MAX = 100
+# limite basse : est_premier sur un grand nombre premier prend plusieurs dizaines de ms
+LOT_MAX = 20
 
 # opération -> (fonction, type attendu pour chaque valeur)
 # mdp_robuste est exclue : un mot de passe ne doit pas être renvoyé dans la réponse
