@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 
 from app.outils.validation import code_postal, email_valide, mdp_robuste
+from app.reponse import repondre
 
 router = APIRouter(tags=["validation"])
 
@@ -19,4 +20,4 @@ def route_mdp_robuste(mdp: str):
 
 @router.get("/email_valide")
 def route_email_valide(email: str):
-    return {"email": email, "resultat": email_valide(email)}
+    return repondre(email_valide(email))

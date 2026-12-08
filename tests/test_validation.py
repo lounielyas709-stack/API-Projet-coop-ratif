@@ -169,13 +169,13 @@ def test_email_valide_vide():
 def test_route_email_valide():
     reponse = client.get("/email_valide?email=alex@mail.fr")
     assert reponse.status_code == 200
-    assert reponse.json() == {"email": "alex@mail.fr", "resultat": True}
+    assert reponse.json() == repondre(True)
 
 
 def test_route_email_invalide():
     reponse = client.get("/email_valide?email=alex.mail.fr")
     assert reponse.status_code == 200
-    assert reponse.json() == {"email": "alex.mail.fr", "resultat": False}
+    assert reponse.json() == repondre(False)
 
 
 def test_route_email_valide_vide():
