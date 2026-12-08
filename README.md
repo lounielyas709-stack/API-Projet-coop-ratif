@@ -26,7 +26,7 @@ Documentation interactive : http://localhost:8000/docs
 
 ```bash
 curl http://localhost:8000/sante
-# {"statut":"ok","version":"1.0.0"}
+# {"resultat":"ok","erreur":null,"version":"1.1.0"}
 ```
 
 | Module | Routes |
@@ -36,7 +36,7 @@ curl http://localhost:8000/sante
 | conversion | `/celsius_fahrenheit/{celsius}`, `/km_miles/{km}`, `/euros_devise/{montant}?devise=USD` |
 | validation | `/email_valide?email=`, `/mdp_robuste?mdp=`, `/code_postal?code=` |
 
-Une entrée invalide renvoie 400 avec `{"detail": "..."}`.
+Toutes les réponses ont le même format, erreurs comprises : `{"resultat": ..., "erreur": null, "version": "1.1.0"}`. En cas d'erreur, `resultat` vaut `null` et `erreur` contient le message. Le code HTTP reste le bon : 400 pour une entrée invalide, 404 pour une route inconnue.
 
 ## Tests
 
@@ -51,6 +51,7 @@ pytest --cov=app --cov-fail-under=80
 app/
 ├── main.py      assemble les routeurs, /sante, gestion des erreurs
 ├── erreurs.py   exception ErreurEntree et messages, partagé par tous
+├── reponse.py   format commun des réponses (repondre) et VERSION
 ├── outils/      fonctions pures, un fichier par module
 └── routes/      un APIRouter par module
 tests/           un fichier de test par module
@@ -106,7 +107,7 @@ Le titre reprend le format des commits, la description contient `Closes #numéro
 | Fonction de route | `route_` + nom de la fonction | `route_factorielle` |
 | Test | `test_` + fonction + cas | `test_factorielle_negative` |
 | Message d'erreur | constante en majuscules dans `app/erreurs.py` | `PARAMETRE_INVALIDE` |
-| Réponse JSON | paramètres reçus + `resultat` | `{"n": 5, "resultat": 120}` |
+| Réponse JSON | `repondre()` de `app/reponse.py` | `return repondre(factorielle(n))` |
 
 ## Équipe
 

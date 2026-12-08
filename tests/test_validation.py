@@ -10,6 +10,7 @@ from app.erreurs import (
 )
 from app.main import app
 from app.outils.validation import code_postal, email_valide, mdp_robuste
+from app.reponse import repondre
 
 client = TestClient(app)
 
@@ -56,7 +57,7 @@ def test_route_code_postal_vide():
     reponse = client.get("/code_postal?code=")
 
     assert reponse.status_code == 400
-    assert reponse.json()["detail"] == CODE_POSTAL_VIDE
+    assert reponse.json()["erreur"] == CODE_POSTAL_VIDE
 
 
 # --- la fonction ---
@@ -114,13 +115,13 @@ def test_route_mdp_robuste_faible():
 def test_route_mdp_robuste_vide():
     r = client.get("/mdp_robuste", params={"mdp": ""})
     assert r.status_code == 400
-    assert r.json() == {"detail": MDP_VIDE}
+    assert r.json() == repondre(erreur=MDP_VIDE)
 
 
 def test_route_mdp_robuste_sans_parametre():
     r = client.get("/mdp_robuste")
     assert r.status_code == 400
-    assert r.json() == {"detail": PARAMETRE_INVALIDE}
+    assert r.json() == repondre(erreur=PARAMETRE_INVALIDE)
 
 
 def test_email_valide():
@@ -168,17 +169,17 @@ def test_email_valide_vide():
 def test_route_email_valide():
     reponse = client.get("/email_valide?email=alex@mail.fr")
     assert reponse.status_code == 200
-    assert reponse.json() == {"email": "alex@mail.fr", "resultat": True}
+    assert reponse.json() == repondre(True)
 
 
 def test_route_email_invalide():
     reponse = client.get("/email_valide?email=alex.mail.fr")
     assert reponse.status_code == 200
-    assert reponse.json() == {"email": "alex.mail.fr", "resultat": False}
+    assert reponse.json() == repondre(False)
 
 
 def test_route_email_valide_vide():
     reponse = client.get("/email_valide?email=")
     assert reponse.status_code == 400
-    assert reponse.json() == {"detail": EMAIL_VIDE}
+    assert reponse.json() == repondre(erreur=EMAIL_VIDE)
 

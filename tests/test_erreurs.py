@@ -3,6 +3,7 @@ from fastapi.testclient import TestClient
 
 from app.erreurs import PARAMETRE_INVALIDE, ErreurEntree
 from app.main import app
+from app.reponse import repondre
 
 
 def _app_de_test() -> FastAPI:
@@ -28,10 +29,23 @@ def test_entree_valide():
 def test_erreur_entree_renvoie_400():
     r = client_essai.get("/essai/-1")
     assert r.status_code == 400
-    assert r.json() == {"detail": "n doit être positif"}
+    assert r.json() == repondre(erreur="n doit être positif")
 
 
 def test_type_invalide_renvoie_400():
     r = client_essai.get("/essai/abc")
     assert r.status_code == 400
-    assert r.json() == {"detail": PARAMETRE_INVALIDE}
+    assert r.json() == repondre(erreur=PARAMETRE_INVALIDE)
+
+
+def test_route_inconnue_renvoie_404():
+    r = client_essai.get("/inconnue")
+    assert r.status_code == 404
+    assert r.json() == repondre(erreur="Not Found")
+
+
+def test_mauvaise_methode_renvoie_405():
+    r = client_essai.post("/essai/1")
+    assert r.status_code == 405
+    assert r.json() == repondre(erreur="Method Not Allowed")
+    assert r.headers["allow"] == "GET"

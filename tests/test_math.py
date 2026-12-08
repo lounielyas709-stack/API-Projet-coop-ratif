@@ -11,6 +11,7 @@ from app.erreurs import (
 )
 from app.main import app
 from app.outils.math import FACTORIELLE_MAX, PREMIER_MAX, est_premier, factorielle, pgcd
+from app.reponse import repondre
 
 client = TestClient(app)
 
@@ -40,19 +41,19 @@ def test_factorielle_trop_grand():
 def test_route_factorielle_de_5():
     reponse = client.get("/factorielle/5")
     assert reponse.status_code == 200
-    assert reponse.json() == {"n": 5, "resultat": 120}
+    assert reponse.json() == repondre(120)
 
 
 def test_route_factorielle_negative():
     reponse = client.get("/factorielle/-1")
     assert reponse.status_code == 400
-    assert reponse.json() == {"detail": N_NEGATIF}
+    assert reponse.json() == repondre(erreur=N_NEGATIF)
 
 
 def test_route_factorielle_trop_grand():
     reponse = client.get("/factorielle/1001")
     assert reponse.status_code == 400
-    assert reponse.json() == {"detail": N_TROP_GRAND}
+    assert reponse.json() == repondre(erreur=N_TROP_GRAND)
 
 
 def test_est_premier_2():
@@ -85,19 +86,19 @@ def test_est_premier_trop_grand():
 def test_route_est_premier_7():
     reponse = client.get("/est_premier/7")
     assert reponse.status_code == 200
-    assert reponse.json() == {"n": 7, "resultat": True}
+    assert reponse.json() == repondre(True)
 
 
 def test_route_est_premier_negatif():
     reponse = client.get("/est_premier/-1")
     assert reponse.status_code == 400
-    assert reponse.json() == {"detail": N_NEGATIF}
+    assert reponse.json() == repondre(erreur=N_NEGATIF)
 
 
 def test_route_est_premier_trop_grand():
     reponse = client.get("/est_premier/1000000000001")
     assert reponse.status_code == 400
-    assert reponse.json() == {"detail": PREMIER_TROP_GRAND}
+    assert reponse.json() == repondre(erreur=PREMIER_TROP_GRAND)
 
 
 def test_pgcd_12_et_18():
@@ -130,16 +131,16 @@ def test_pgcd_deux_nuls():
 def test_route_pgcd():
     reponse = client.get("/pgcd/12/18")
     assert reponse.status_code == 200
-    assert reponse.json() == {"a": 12, "b": 18, "resultat": 6}
+    assert reponse.json() == repondre(6)
 
 
 def test_route_pgcd_a_negatif():
     reponse = client.get("/pgcd/-4/6")
     assert reponse.status_code == 400
-    assert reponse.json() == {"detail": A_B_NEGATIF}
+    assert reponse.json() == repondre(erreur=A_B_NEGATIF)
 
 
 def test_route_pgcd_nuls():
     reponse = client.get("/pgcd/0/0")
     assert reponse.status_code == 400
-    assert reponse.json() == {"detail": A_B_NULS}
+    assert reponse.json() == repondre(erreur=A_B_NULS)
