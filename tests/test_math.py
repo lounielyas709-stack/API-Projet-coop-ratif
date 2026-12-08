@@ -10,7 +10,15 @@ from app.erreurs import (
     ErreurEntree,
 )
 from app.main import app
-from app.outils.math import FACTORIELLE_MAX, PREMIER_MAX, est_premier, factorielle, pgcd
+from app.outils.math import (
+    FACTORIELLE_MAX,
+    FIBONACCI_MAX,
+    PREMIER_MAX,
+    est_premier,
+    factorielle,
+    fibonacci,
+    pgcd,
+)
 from app.reponse import repondre
 
 client = TestClient(app)
@@ -144,3 +152,27 @@ def test_route_pgcd_nuls():
     reponse = client.get("/pgcd/0/0")
     assert reponse.status_code == 400
     assert reponse.json() == repondre(erreur=A_B_NULS)
+
+
+def test_fibonacci_de_10():
+    assert fibonacci(10) == 55
+
+
+def test_fibonacci_0_et_1():
+    assert fibonacci(0) == 0
+    assert fibonacci(1) == 1
+
+
+def test_fibonacci_a_la_limite():
+    n = FIBONACCI_MAX
+    assert fibonacci(n) == fibonacci(n - 1) + fibonacci(n - 2)
+
+
+def test_fibonacci_negatif():
+    with pytest.raises(ErreurEntree):
+        fibonacci(-1)
+
+
+def test_fibonacci_trop_grand():
+    with pytest.raises(ErreurEntree):
+        fibonacci(FIBONACCI_MAX + 1)
