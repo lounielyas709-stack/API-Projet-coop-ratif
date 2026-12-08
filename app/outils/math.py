@@ -12,6 +12,7 @@ from app.erreurs import (
 # Au-delà de 1558, le résultat dépasse 4300 chiffres et Python refuse de le convertir en JSON
 FACTORIELLE_MAX = 1000
 PREMIER_MAX = 10**12
+FIBONACCI_MAX = 1000
 
 
 def factorielle(n: int) -> int:
@@ -43,3 +44,15 @@ def pgcd(a: int, b: int) -> int:
         raise ErreurEntree(A_B_NULS)
 
     return math.gcd(a, b)
+
+
+def fibonacci(n: int) -> int:
+    if n < 0:
+        raise ErreurEntree(N_NEGATIF)
+    if n > FIBONACCI_MAX:
+        raise ErreurEntree(N_TROP_GRAND)
+
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
