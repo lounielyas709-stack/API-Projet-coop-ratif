@@ -13,6 +13,8 @@ DEVISE_INCONNUE = "la devise est inconnue"
 
 DISTANCE_NEGATIVE = "la distance ne doit pas être négative"
 MASSE_NEGATIVE = "la masse ne doit pas être négative"
+NOMBRE_NON_FINI = "le nombre doit être fini"
+RESULTAT_TROP_GRAND = "le résultat est trop grand pour être calculé"
 
 TEMPERATURE_SOUS_ZERO_ABSOLU = "la température ne peut pas être inférieure au zéro absolu"
 

@@ -6,7 +6,9 @@ from app.erreurs import (
     DISTANCE_NEGATIVE,
     MASSE_NEGATIVE,
     MONTANT_NEGATIF,
+    NOMBRE_NON_FINI,
     PARAMETRE_INVALIDE,
+    RESULTAT_TROP_GRAND,
     TEMPERATURE_SOUS_ZERO_ABSOLU,
     ErreurEntree,
 )
@@ -188,3 +190,61 @@ def test_route_kg_livres_pas_un_nombre():
 
     assert reponse.status_code == 400
     assert reponse.json() == repondre(erreur=PARAMETRE_INVALIDE)
+
+
+# Nombres non finis et débordements (#37)
+
+NON_FINIS = [float("nan"), float("inf"), float("-inf")]
+
+
+@pytest.mark.parametrize("nombre", NON_FINIS)
+@pytest.mark.parametrize("fonction", [km_miles, celsius_fahrenheit, kg_livres])
+def test_conversion_nombre_non_fini(fonction, nombre):
+    with pytest.raises(ErreurEntree) as exc_info:
+        fonction(nombre)
+
+    assert str(exc_info.value) == NOMBRE_NON_FINI
+
+
+@pytest.mark.parametrize("nombre", NON_FINIS)
+def test_euros_devise_nombre_non_fini(nombre):
+    with pytest.raises(ErreurEntree) as exc_info:
+        euros_devise(nombre, "USD")
+
+    assert str(exc_info.value) == NOMBRE_NON_FINI
+
+
+def test_celsius_fahrenheit_deborde():
+    with pytest.raises(ErreurEntree) as exc_info:
+        celsius_fahrenheit(1e308)
+
+    assert str(exc_info.value) == RESULTAT_TROP_GRAND
+
+
+def test_conversion_tres_grand_nombre_fini():
+    assert km_miles(1e308) == round(1e308 / 1.609344, 2)
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "/km_miles/nan",
+        "/km_miles/inf",
+        "/km_miles/1e400",
+        "/celsius_fahrenheit/-inf",
+        "/kg_livres/nan",
+        "/euros_devise/nan?devise=USD",
+    ],
+)
+def test_route_conversion_nombre_non_fini(url):
+    reponse = client.get(url)
+
+    assert reponse.status_code == 400
+    assert reponse.json() == repondre(erreur=NOMBRE_NON_FINI)
+
+
+def test_route_celsius_fahrenheit_deborde():
+    reponse = client.get("/celsius_fahrenheit/1e308")
+
+    assert reponse.status_code == 400
+    assert reponse.json() == repondre(erreur=RESULTAT_TROP_GRAND)
