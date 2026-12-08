@@ -176,3 +176,27 @@ def test_fibonacci_negatif():
 def test_fibonacci_trop_grand():
     with pytest.raises(ErreurEntree):
         fibonacci(FIBONACCI_MAX + 1)
+
+
+def test_route_fibonacci_de_10():
+    reponse = client.get("/fibonacci/10")
+    assert reponse.status_code == 200
+    assert reponse.json() == repondre(55)
+
+
+def test_route_fibonacci_a_la_limite():
+    reponse = client.get("/fibonacci/1000")
+    assert reponse.status_code == 200
+    assert reponse.json() == repondre(fibonacci(1000))
+
+
+def test_route_fibonacci_negatif():
+    reponse = client.get("/fibonacci/-1")
+    assert reponse.status_code == 400
+    assert reponse.json() == repondre(erreur=N_NEGATIF)
+
+
+def test_route_fibonacci_trop_grand():
+    reponse = client.get("/fibonacci/1001")
+    assert reponse.status_code == 400
+    assert reponse.json() == repondre(erreur=N_TROP_GRAND)
