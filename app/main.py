@@ -5,7 +5,7 @@ from starlette.exceptions import HTTPException
 
 from app.erreurs import PARAMETRE_INVALIDE, ErreurEntree
 from app.reponse import VERSION, repondre
-from app.routes import conversion, math, texte, validation
+from app.routes import conversion, lot, math, texte, validation
 
 app = FastAPI(title="Mini API", version=VERSION)
 
@@ -13,6 +13,7 @@ app.include_router(math.router)
 app.include_router(texte.router)
 app.include_router(conversion.router)
 app.include_router(validation.router)
+app.include_router(lot.router)
 
 
 @app.exception_handler(ErreurEntree)

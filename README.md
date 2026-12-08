@@ -35,6 +35,18 @@ curl http://localhost:8000/sante
 | texte | `/est_palindrome?texte=`, `/compter_voyelles?texte=`, `/inverser?texte=` |
 | conversion | `/celsius_fahrenheit/{celsius}`, `/km_miles/{km}`, `/euros_devise/{montant}?devise=USD` |
 | validation | `/email_valide?email=`, `/mdp_robuste?mdp=`, `/code_postal?code=` |
+| lot | `POST /lot` |
+
+`POST /lot` applique une opération à une liste de valeurs (100 au maximum). Chaque valeur a son propre résultat ou sa propre erreur, sans faire échouer le lot. Une opération inconnue renvoie 400.
+
+```bash
+curl -X POST http://localhost:8000/lot -H "Content-Type: application/json"   -d '{"operation": "factorielle", "valeurs": [3, -1]}'
+# {"resultat":[{"valeur":3,"resultat":6,"erreur":null},
+#              {"valeur":-1,"resultat":null,"erreur":"n doit être positif"}],
+#  "erreur":null,"version":"1.1.0"}
+```
+
+Opérations disponibles : `factorielle`, `est_premier`, `est_palindrome`, `compter_voyelles`, `inverser`, `celsius_fahrenheit`, `km_miles`, `email_valide`, `code_postal`. `mdp_robuste` n'en fait pas partie, pour ne jamais renvoyer un mot de passe.
 
 Toutes les réponses ont le même format, erreurs comprises : `{"resultat": ..., "erreur": null, "version": "1.1.0"}`. En cas d'erreur, `resultat` vaut `null` et `erreur` contient le message. Le code HTTP reste le bon : 400 pour une entrée invalide, 404 pour une route inconnue.
 
