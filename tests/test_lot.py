@@ -3,6 +3,7 @@ from fastapi.testclient import TestClient
 
 from app.erreurs import (
     N_NEGATIF,
+    N_TROP_GRAND,
     OPERATION_INCONNUE,
     PARAMETRE_INVALIDE,
     TEXTE_VIDE,
@@ -63,6 +64,7 @@ def test_lot_sans_mdp_robuste():
     [
         ("factorielle", 5, 120),
         ("est_premier", 7, True),
+        ("fibonacci", 10, 55),
         ("est_palindrome", "kayak", True),
         ("compter_voyelles", "bonjour", 3),
         ("inverser", "abc", "cba"),
@@ -97,6 +99,19 @@ def test_route_lot_avec_valeur_invalide():
             {"valeur": 3, "resultat": 6, "erreur": None},
             {"valeur": 5, "resultat": 120, "erreur": None},
             {"valeur": -1, "resultat": None, "erreur": N_NEGATIF},
+        ]
+    )
+
+
+def test_route_lot_fibonacci():
+    r = client.post("/lot", json={"operation": "fibonacci", "valeurs": [0, 10, -1, 1001]})
+    assert r.status_code == 200
+    assert r.json() == repondre(
+        [
+            {"valeur": 0, "resultat": 0, "erreur": None},
+            {"valeur": 10, "resultat": 55, "erreur": None},
+            {"valeur": -1, "resultat": None, "erreur": N_NEGATIF},
+            {"valeur": 1001, "resultat": None, "erreur": N_TROP_GRAND},
         ]
     )
 

@@ -3,7 +3,7 @@ from collections.abc import Callable
 
 from app.erreurs import OPERATION_INCONNUE, TYPE_INVALIDE, ErreurEntree
 from app.outils.conversion import celsius_fahrenheit, km_miles
-from app.outils.math import est_premier, factorielle
+from app.outils.math import est_premier, factorielle, fibonacci
 from app.outils.texte import compter_voyelles, est_palindrome, inverser
 from app.outils.validation import code_postal, email_valide
 
@@ -14,6 +14,7 @@ LOT_MAX = 100
 OPERATIONS: dict[str, tuple[Callable, type]] = {
     "factorielle": (factorielle, int),
     "est_premier": (est_premier, int),
+    "fibonacci": (fibonacci, int),
     "est_palindrome": (est_palindrome, str),
     "compter_voyelles": (compter_voyelles, str),
     "inverser": (inverser, str),
