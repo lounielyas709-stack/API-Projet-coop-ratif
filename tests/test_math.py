@@ -41,7 +41,7 @@ def test_factorielle_trop_grand():
 def test_route_factorielle_de_5():
     reponse = client.get("/factorielle/5")
     assert reponse.status_code == 200
-    assert reponse.json() == {"n": 5, "resultat": 120}
+    assert reponse.json() == repondre(120)
 
 
 def test_route_factorielle_negative():
@@ -86,7 +86,7 @@ def test_est_premier_trop_grand():
 def test_route_est_premier_7():
     reponse = client.get("/est_premier/7")
     assert reponse.status_code == 200
-    assert reponse.json() == {"n": 7, "resultat": True}
+    assert reponse.json() == repondre(True)
 
 
 def test_route_est_premier_negatif():
@@ -131,7 +131,7 @@ def test_pgcd_deux_nuls():
 def test_route_pgcd():
     reponse = client.get("/pgcd/12/18")
     assert reponse.status_code == 200
-    assert reponse.json() == {"a": 12, "b": 18, "resultat": 6}
+    assert reponse.json() == repondre(6)
 
 
 def test_route_pgcd_a_negatif():
