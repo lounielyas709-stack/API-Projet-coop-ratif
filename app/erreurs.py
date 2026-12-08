@@ -1,5 +1,5 @@
 class ErreurEntree(ValueError):
-    """Entrée invalide : l'API répond 400 avec le message en détail."""
+    """Entrée invalide : l'API répond 400 avec le message dans erreur."""
 
 
 PARAMETRE_INVALIDE = "paramètre invalide"
