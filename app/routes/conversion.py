@@ -5,7 +5,7 @@ from app.outils.conversion import celsius_fahrenheit, euros_devise, km_miles
 router = APIRouter(tags=["conversion"])
 
 
-@router.get("/euros_devise/{montant}")
+@router.get("/euros_devise")
 def route_euros_devise(montant: float, devise: str):
     return {
         "montant": montant,
@@ -14,7 +14,7 @@ def route_euros_devise(montant: float, devise: str):
     }
 
 
-@router.get("/km_miles/{km}")
+@router.get("/km_miles")
 def route_km_miles(km: float):
     return {
         "km": km,
@@ -22,7 +22,7 @@ def route_km_miles(km: float):
     }
 
 
-@router.get("/celsius_fahrenheit/{celsius}")
+@router.get("/celsius_fahrenheit")
 def route_celsius_fahrenheit(celsius: float):
     return {
         "celsius": celsius,

@@ -6,6 +6,7 @@ from app.erreurs import (
     A_B_NULS,
     N_NEGATIF,
     N_TROP_GRAND,
+    PARAMETRE_INVALIDE,
     PREMIER_TROP_GRAND,
     ErreurEntree,
 )
@@ -47,19 +48,19 @@ def test_factorielle_trop_grand():
 
 
 def test_route_factorielle_de_5():
-    reponse = client.get("/factorielle/5")
+    reponse = client.get("/factorielle?n=5")
     assert reponse.status_code == 200
     assert reponse.json() == repondre(120)
 
 
 def test_route_factorielle_negative():
-    reponse = client.get("/factorielle/-1")
+    reponse = client.get("/factorielle?n=-1")
     assert reponse.status_code == 400
     assert reponse.json() == repondre(erreur=N_NEGATIF)
 
 
 def test_route_factorielle_trop_grand():
-    reponse = client.get("/factorielle/1001")
+    reponse = client.get("/factorielle?n=1001")
     assert reponse.status_code == 400
     assert reponse.json() == repondre(erreur=N_TROP_GRAND)
 
@@ -92,19 +93,19 @@ def test_est_premier_trop_grand():
 
 
 def test_route_est_premier_7():
-    reponse = client.get("/est_premier/7")
+    reponse = client.get("/est_premier?n=7")
     assert reponse.status_code == 200
     assert reponse.json() == repondre(True)
 
 
 def test_route_est_premier_negatif():
-    reponse = client.get("/est_premier/-1")
+    reponse = client.get("/est_premier?n=-1")
     assert reponse.status_code == 400
     assert reponse.json() == repondre(erreur=N_NEGATIF)
 
 
 def test_route_est_premier_trop_grand():
-    reponse = client.get("/est_premier/1000000000001")
+    reponse = client.get("/est_premier?n=1000000000001")
     assert reponse.status_code == 400
     assert reponse.json() == repondre(erreur=PREMIER_TROP_GRAND)
 
@@ -137,19 +138,19 @@ def test_pgcd_deux_nuls():
 
 
 def test_route_pgcd():
-    reponse = client.get("/pgcd/12/18")
+    reponse = client.get("/pgcd?a=12&b=18")
     assert reponse.status_code == 200
     assert reponse.json() == repondre(6)
 
 
 def test_route_pgcd_a_negatif():
-    reponse = client.get("/pgcd/-4/6")
+    reponse = client.get("/pgcd?a=-4&b=6")
     assert reponse.status_code == 400
     assert reponse.json() == repondre(erreur=A_B_NEGATIF)
 
 
 def test_route_pgcd_nuls():
-    reponse = client.get("/pgcd/0/0")
+    reponse = client.get("/pgcd?a=0&b=0")
     assert reponse.status_code == 400
     assert reponse.json() == repondre(erreur=A_B_NULS)
 
@@ -179,24 +180,48 @@ def test_fibonacci_trop_grand():
 
 
 def test_route_fibonacci_de_10():
-    reponse = client.get("/fibonacci/10")
+    reponse = client.get("/fibonacci?n=10")
     assert reponse.status_code == 200
     assert reponse.json() == repondre(55)
 
 
 def test_route_fibonacci_a_la_limite():
-    reponse = client.get("/fibonacci/1000")
+    reponse = client.get("/fibonacci?n=1000")
     assert reponse.status_code == 200
     assert reponse.json() == repondre(fibonacci(1000))
 
 
 def test_route_fibonacci_negatif():
-    reponse = client.get("/fibonacci/-1")
+    reponse = client.get("/fibonacci?n=-1")
     assert reponse.status_code == 400
     assert reponse.json() == repondre(erreur=N_NEGATIF)
 
 
 def test_route_fibonacci_trop_grand():
-    reponse = client.get("/fibonacci/1001")
+    reponse = client.get("/fibonacci?n=1001")
     assert reponse.status_code == 400
     assert reponse.json() == repondre(erreur=N_TROP_GRAND)
+
+
+def test_route_factorielle_sans_parametre():
+    reponse = client.get("/factorielle")
+    assert reponse.status_code == 400
+    assert reponse.json() == repondre(erreur=PARAMETRE_INVALIDE)
+
+
+def test_route_est_premier_sans_parametre():
+    reponse = client.get("/est_premier")
+    assert reponse.status_code == 400
+    assert reponse.json() == repondre(erreur=PARAMETRE_INVALIDE)
+
+
+def test_route_pgcd_sans_parametre():
+    reponse = client.get("/pgcd", params={"a": 12})
+    assert reponse.status_code == 400
+    assert reponse.json() == repondre(erreur=PARAMETRE_INVALIDE)
+
+
+def test_route_fibonacci_sans_parametre():
+    reponse = client.get("/fibonacci")
+    assert reponse.status_code == 400
+    assert reponse.json() == repondre(erreur=PARAMETRE_INVALIDE)

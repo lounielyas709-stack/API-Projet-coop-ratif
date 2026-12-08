@@ -5,6 +5,7 @@ from app.erreurs import (
     DEVISE_INCONNUE,
     DISTANCE_NEGATIVE,
     MONTANT_NEGATIF,
+    PARAMETRE_INVALIDE,
     TEMPERATURE_SOUS_ZERO_ABSOLU,
     ErreurEntree,
 )
@@ -67,7 +68,7 @@ def test_euros_devise_devise_inconnue():
 
 
 def test_route_euros_devise_succes():
-    reponse = client.get("/euros_devise/100?devise=USD")
+    reponse = client.get("/euros_devise?montant=100&devise=USD")
 
     assert reponse.status_code == 200
     assert reponse.json() == {
@@ -78,21 +79,21 @@ def test_route_euros_devise_succes():
 
 
 def test_route_euros_devise_montant_negatif():
-    reponse = client.get("/euros_devise/-10?devise=USD")
+    reponse = client.get("/euros_devise?montant=-10&devise=USD")
 
     assert reponse.status_code == 400
     assert reponse.json()["erreur"] == MONTANT_NEGATIF
 
 
 def test_route_euros_devise_devise_inconnue():
-    reponse = client.get("/euros_devise/100?devise=XYZ")
+    reponse = client.get("/euros_devise?montant=100&devise=XYZ")
 
     assert reponse.status_code == 400
     assert reponse.json()["erreur"] == DEVISE_INCONNUE
 
 
 def test_route_euros_devise_devise_absente():
-    reponse = client.get("/euros_devise/100")
+    reponse = client.get("/euros_devise?montant=100")
 
     assert reponse.status_code == 400
 
@@ -117,28 +118,49 @@ def test_km_miles_negatif():
 
 
 def test_route_km_miles():
-    reponse = client.get("/km_miles/10")
+    reponse = client.get("/km_miles?km=10")
 
     assert reponse.status_code == 200
     assert reponse.json() == {"km": 10.0, "resultat": 6.21}
 
 
 def test_route_km_miles_negatif():
-    reponse = client.get("/km_miles/-5")
+    reponse = client.get("/km_miles?km=-5")
 
     assert reponse.status_code == 400
     assert reponse.json() == repondre(erreur=DISTANCE_NEGATIVE)
 
 
 def test_route_celsius_fahrenheit():
-    reponse = client.get("/celsius_fahrenheit/100")
+    reponse = client.get("/celsius_fahrenheit?celsius=100")
 
     assert reponse.status_code == 200
     assert reponse.json() == {"celsius": 100.0, "resultat": 212.0}
 
 
 def test_route_celsius_fahrenheit_temperature_trop_basse():
-    reponse = client.get("/celsius_fahrenheit/-300")
+    reponse = client.get("/celsius_fahrenheit?celsius=-300")
 
     assert reponse.status_code == 400
     assert reponse.json() == repondre(erreur=TEMPERATURE_SOUS_ZERO_ABSOLU)
+
+
+def test_route_euros_devise_montant_absent():
+    reponse = client.get("/euros_devise?devise=USD")
+
+    assert reponse.status_code == 400
+    assert reponse.json() == repondre(erreur=PARAMETRE_INVALIDE)
+
+
+def test_route_km_miles_sans_parametre():
+    reponse = client.get("/km_miles")
+
+    assert reponse.status_code == 400
+    assert reponse.json() == repondre(erreur=PARAMETRE_INVALIDE)
+
+
+def test_route_celsius_fahrenheit_sans_parametre():
+    reponse = client.get("/celsius_fahrenheit")
+
+    assert reponse.status_code == 400
+    assert reponse.json() == repondre(erreur=PARAMETRE_INVALIDE)
