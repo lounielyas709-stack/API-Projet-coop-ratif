@@ -4,6 +4,7 @@ from fastapi.testclient import TestClient
 from app.erreurs import PARAMETRE_INVALIDE, TEXTE_VIDE, ErreurEntree
 from app.main import app
 from app.outils.texte import compter_voyelles, est_palindrome, inverser
+from app.reponse import repondre
 
 client = TestClient(app)
 
@@ -38,13 +39,13 @@ def test_route_est_palindrome_normal():
 def test_route_est_palindrome_erreur():
     r = client.get("/est_palindrome", params={"texte": "!!"})
     assert r.status_code == 400
-    assert r.json() == {"detail": TEXTE_VIDE}
+    assert r.json() == repondre(erreur=TEXTE_VIDE)
 
 
 def test_route_est_palindrome_sans_texte():
     r = client.get("/est_palindrome")
     assert r.status_code == 400
-    assert r.json() == {"detail": PARAMETRE_INVALIDE}
+    assert r.json() == repondre(erreur=PARAMETRE_INVALIDE)
 
 
 # --- compter_voyelles : la fonction ---
@@ -76,13 +77,13 @@ def test_route_compter_voyelles_normal():
 def test_route_compter_voyelles_erreur():
     r = client.get("/compter_voyelles", params={"texte": " "})
     assert r.status_code == 400
-    assert r.json() == {"detail": TEXTE_VIDE}
+    assert r.json() == repondre(erreur=TEXTE_VIDE)
 
 
 def test_route_compter_voyelles_sans_texte():
     r = client.get("/compter_voyelles")
     assert r.status_code == 400
-    assert r.json() == {"detail": PARAMETRE_INVALIDE}
+    assert r.json() == repondre(erreur=PARAMETRE_INVALIDE)
 
 
 # --- inverser : la fonction ---
@@ -114,10 +115,10 @@ def test_route_inverser_normal():
 def test_route_inverser_erreur():
     r = client.get("/inverser", params={"texte": " "})
     assert r.status_code == 400
-    assert r.json() == {"detail": TEXTE_VIDE}
+    assert r.json() == repondre(erreur=TEXTE_VIDE)
 
 
 def test_route_inverser_sans_texte():
     r = client.get("/inverser")
     assert r.status_code == 400
-    assert r.json() == {"detail": PARAMETRE_INVALIDE}
+    assert r.json() == repondre(erreur=PARAMETRE_INVALIDE)

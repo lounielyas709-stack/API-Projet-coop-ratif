@@ -10,6 +10,7 @@ from app.erreurs import (
 )
 from app.main import app
 from app.outils.conversion import celsius_fahrenheit, euros_devise, km_miles
+from app.reponse import repondre
 
 
 def test_celsius_fahrenheit_zero():
@@ -80,14 +81,14 @@ def test_route_euros_devise_montant_negatif():
     reponse = client.get("/euros_devise/-10?devise=USD")
 
     assert reponse.status_code == 400
-    assert reponse.json()["detail"] == MONTANT_NEGATIF
+    assert reponse.json()["erreur"] == MONTANT_NEGATIF
 
 
 def test_route_euros_devise_devise_inconnue():
     reponse = client.get("/euros_devise/100?devise=XYZ")
 
     assert reponse.status_code == 400
-    assert reponse.json()["detail"] == DEVISE_INCONNUE
+    assert reponse.json()["erreur"] == DEVISE_INCONNUE
 
 
 def test_route_euros_devise_devise_absente():
@@ -126,7 +127,7 @@ def test_route_km_miles_negatif():
     reponse = client.get("/km_miles/-5")
 
     assert reponse.status_code == 400
-    assert reponse.json() == {"detail": DISTANCE_NEGATIVE}
+    assert reponse.json() == repondre(erreur=DISTANCE_NEGATIVE)
 
 
 def test_route_celsius_fahrenheit():
@@ -140,4 +141,4 @@ def test_route_celsius_fahrenheit_temperature_trop_basse():
     reponse = client.get("/celsius_fahrenheit/-300")
 
     assert reponse.status_code == 400
-    assert reponse.json() == {"detail": TEMPERATURE_SOUS_ZERO_ABSOLU}
+    assert reponse.json() == repondre(erreur=TEMPERATURE_SOUS_ZERO_ABSOLU)
