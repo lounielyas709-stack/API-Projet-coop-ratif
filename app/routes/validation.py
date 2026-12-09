@@ -7,10 +7,7 @@ router = APIRouter(tags=["validation"])
 
 @router.get("/code_postal")
 def route_code_postal(code: str):
-    return {
-        "code":code,
-        "resultat": code_postal(code),
-    }
+    return repondre(code_postal(code))
 
 
 @router.get("/mdp_robuste")
