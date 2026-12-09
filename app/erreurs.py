@@ -3,6 +3,8 @@ class ErreurEntree(ValueError):
 
 
 PARAMETRE_INVALIDE = "paramètre invalide"
+OPERATION_INCONNUE = "l'opération est inconnue"
+TYPE_INVALIDE = "la valeur n'est pas du type attendu par l'opération"
 
 CODE_POSTAL_VIDE = "le code postal ne doit pas être vide"
 
