@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.outils.math import est_premier, factorielle, pgcd
+from app.outils.math import est_premier, factorielle, fibonacci, pgcd
 from app.reponse import repondre
 
 router = APIRouter(tags=["math"])
@@ -19,3 +19,8 @@ def route_est_premier(n: int):
 @router.get("/pgcd/{a}/{b}")
 def route_pgcd(a: int, b: int):
     return repondre(pgcd(a, b))
+
+
+@router.get("/fibonacci/{n}")
+def route_fibonacci(n: int):
+    return repondre(fibonacci(n))
