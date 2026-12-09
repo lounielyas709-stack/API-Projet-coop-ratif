@@ -4,12 +4,14 @@ from fastapi.testclient import TestClient
 from app.erreurs import (
     DEVISE_INCONNUE,
     DISTANCE_NEGATIVE,
+    MASSE_NEGATIVE,
     MONTANT_NEGATIF,
+    PARAMETRE_INVALIDE,
     TEMPERATURE_SOUS_ZERO_ABSOLU,
     ErreurEntree,
 )
 from app.main import app
-from app.outils.conversion import celsius_fahrenheit, euros_devise, km_miles
+from app.outils.conversion import celsius_fahrenheit, euros_devise, kg_livres, km_miles
 from app.reponse import repondre
 
 
@@ -142,3 +144,50 @@ def test_route_celsius_fahrenheit_temperature_trop_basse():
 
     assert reponse.status_code == 400
     assert reponse.json() == repondre(erreur=TEMPERATURE_SOUS_ZERO_ABSOLU)
+
+
+def test_kg_livres_dix():
+    assert kg_livres(10) == 22.05
+
+
+def test_kg_livres_zero():
+    assert kg_livres(0) == 0
+
+
+def test_kg_livres_une_livre():
+    assert kg_livres(0.45359237) == 1
+
+
+def test_kg_livres_negatif():
+    with pytest.raises(ErreurEntree) as exc_info:
+        kg_livres(-1)
+
+    assert str(exc_info.value) == MASSE_NEGATIVE
+
+
+def test_route_kg_livres():
+    reponse = client.get("/kg_livres/10")
+
+    assert reponse.status_code == 200
+    assert reponse.json() == repondre(22.05)
+
+
+def test_route_kg_livres_zero():
+    reponse = client.get("/kg_livres/0")
+
+    assert reponse.status_code == 200
+    assert reponse.json() == repondre(0.0)
+
+
+def test_route_kg_livres_negatif():
+    reponse = client.get("/kg_livres/-1")
+
+    assert reponse.status_code == 400
+    assert reponse.json() == repondre(erreur=MASSE_NEGATIVE)
+
+
+def test_route_kg_livres_pas_un_nombre():
+    reponse = client.get("/kg_livres/abc")
+
+    assert reponse.status_code == 400
+    assert reponse.json() == repondre(erreur=PARAMETRE_INVALIDE)
