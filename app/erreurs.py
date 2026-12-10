@@ -3,6 +3,8 @@ class ErreurEntree(ValueError):
 
 
 PARAMETRE_INVALIDE = "paramètre invalide"
+OPERATION_INCONNUE = "l'opération est inconnue"
+TYPE_INVALIDE = "la valeur n'est pas du type attendu par l'opération"
 
 CODE_POSTAL_VIDE = "le code postal ne doit pas être vide"
 
@@ -12,6 +14,9 @@ DEVISE_INCONNUE = "la devise est inconnue"
 
 
 DISTANCE_NEGATIVE = "la distance ne doit pas être négative"
+MASSE_NEGATIVE = "la masse ne doit pas être négative"
+NOMBRE_NON_FINI = "le nombre doit être fini"
+RESULTAT_TROP_GRAND = "le résultat est trop grand pour être calculé"
 
 TEMPERATURE_SOUS_ZERO_ABSOLU = "la température ne peut pas être inférieure au zéro absolu"
 

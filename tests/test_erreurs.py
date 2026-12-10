@@ -10,7 +10,7 @@ def _app_de_test() -> FastAPI:
     essai = FastAPI()
     essai.exception_handlers.update(app.exception_handlers)
 
-    @essai.get("/essai/{n}")
+    @essai.get("/essai")
     def route_essai(n: int):
         if n < 0:
             raise ErreurEntree("n doit être positif")
@@ -23,17 +23,17 @@ client_essai = TestClient(_app_de_test())
 
 
 def test_entree_valide():
-    assert client_essai.get("/essai/1").status_code == 200
+    assert client_essai.get("/essai", params={"n": 1}).status_code == 200
 
 
 def test_erreur_entree_renvoie_400():
-    r = client_essai.get("/essai/-1")
+    r = client_essai.get("/essai", params={"n": -1})
     assert r.status_code == 400
     assert r.json() == repondre(erreur="n doit être positif")
 
 
 def test_type_invalide_renvoie_400():
-    r = client_essai.get("/essai/abc")
+    r = client_essai.get("/essai", params={"n": "abc"})
     assert r.status_code == 400
     assert r.json() == repondre(erreur=PARAMETRE_INVALIDE)
 
@@ -45,7 +45,7 @@ def test_route_inconnue_renvoie_404():
 
 
 def test_mauvaise_methode_renvoie_405():
-    r = client_essai.post("/essai/1")
+    r = client_essai.post("/essai", params={"n": 1})
     assert r.status_code == 405
     assert r.json() == repondre(erreur="Method Not Allowed")
     assert r.headers["allow"] == "GET"
