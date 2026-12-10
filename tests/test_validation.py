@@ -37,27 +37,21 @@ def test_route_code_postal_succes():
     reponse = client.get("/code_postal?code=94220")
 
     assert reponse.status_code == 200
-    assert reponse.json() == {
-        "code": "94220",
-        "resultat": True,
-    }
+    assert reponse.json() == repondre(True)
 
 
 def test_route_code_postal_invalide():
     reponse = client.get("/code_postal?code=7500A")
 
     assert reponse.status_code == 200
-    assert reponse.json() == {
-        "code": "7500A",
-        "resultat": False,
-    }
+    assert reponse.json() == repondre(False)
 
 
 def test_route_code_postal_vide():
     reponse = client.get("/code_postal?code=")
 
     assert reponse.status_code == 400
-    assert reponse.json()["erreur"] == CODE_POSTAL_VIDE
+    assert reponse.json() == repondre(erreur=CODE_POSTAL_VIDE)
 
 
 # --- la fonction ---
