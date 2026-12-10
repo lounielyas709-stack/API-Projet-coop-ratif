@@ -32,7 +32,7 @@ curl http://localhost:8000/sante
 | Module | Routes |
 |---|---|
 | math | `/factorielle?n=`, `/est_premier?n=`, `/pgcd?a=&b=`, `/fibonacci?n=` |
-| texte | `/est_palindrome?texte=`, `/compter_voyelles?texte=`, `/inverser?texte=` |
+| texte | `/est_palindrome?texte=`, `/compter_voyelles?texte=`, `/inverser?texte=`, `/compter_mots?texte=` |
 | conversion | `/celsius_fahrenheit?celsius=`, `/km_miles?km=`, `/kg_livres?kg=`, `/euros_devise?montant=&devise=USD` |
 | validation | `/email_valide?email=`, `POST /mdp_robuste`, `/code_postal?code=` |
 | lot | `POST /lot` |
