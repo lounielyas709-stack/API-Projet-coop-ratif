@@ -143,3 +143,24 @@ def test_compter_mots_erreur():
         compter_mots("   ")
     with pytest.raises(ErreurEntree):
         compter_mots("!! ?")
+
+
+# --- compter_mots : la route ---
+
+
+def test_route_compter_mots_normal():
+    r = client.get("/compter_mots", params={"texte": "bonjour le monde"})
+    assert r.status_code == 200
+    assert r.json() == repondre(3)
+
+
+def test_route_compter_mots_erreur():
+    r = client.get("/compter_mots", params={"texte": " "})
+    assert r.status_code == 400
+    assert r.json() == repondre(erreur=TEXTE_VIDE)
+
+
+def test_route_compter_mots_sans_texte():
+    r = client.get("/compter_mots")
+    assert r.status_code == 400
+    assert r.json() == repondre(erreur=PARAMETRE_INVALIDE)
