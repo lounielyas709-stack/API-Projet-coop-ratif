@@ -33,7 +33,7 @@ def test_est_palindrome_erreur():
 def test_route_est_palindrome_normal():
     r = client.get("/est_palindrome", params={"texte": "kayak"})
     assert r.status_code == 200
-    assert r.json() == {"texte": "kayak", "resultat": True}
+    assert r.json() == repondre(True)
 
 
 def test_route_est_palindrome_erreur():
@@ -71,7 +71,7 @@ def test_compter_voyelles_erreur():
 def test_route_compter_voyelles_normal():
     r = client.get("/compter_voyelles", params={"texte": "bonjour"})
     assert r.status_code == 200
-    assert r.json() == {"texte": "bonjour", "resultat": 3}
+    assert r.json() == repondre(3)
 
 
 def test_route_compter_voyelles_erreur():
@@ -109,7 +109,7 @@ def test_inverser_erreur():
 def test_route_inverser_normal():
     r = client.get("/inverser", params={"texte": "bonjour"})
     assert r.status_code == 200
-    assert r.json() == {"texte": "bonjour", "resultat": "ruojnob"}
+    assert r.json() == repondre("ruojnob")
 
 
 def test_route_inverser_erreur():
