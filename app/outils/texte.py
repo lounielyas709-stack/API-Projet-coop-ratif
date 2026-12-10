@@ -37,3 +37,16 @@ def inverser(texte: str) -> str:
 
     # [::-1] lit le texte de la fin vers le début
     return texte[::-1]
+
+
+def compter_mots(texte: str) -> int:
+    # un mot est un bloc entre espaces avec au moins une lettre ou un chiffre
+    total = 0
+    for bloc in texte.split():
+        if any(caractere.isalnum() for caractere in bloc):
+            total += 1
+
+    # sans aucun mot, l'entrée est invalide
+    if total == 0:
+        raise ErreurEntree(TEXTE_VIDE)
+    return total

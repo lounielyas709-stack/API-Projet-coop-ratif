@@ -3,7 +3,7 @@ from fastapi.testclient import TestClient
 
 from app.erreurs import PARAMETRE_INVALIDE, TEXTE_VIDE, ErreurEntree
 from app.main import app
-from app.outils.texte import compter_voyelles, est_palindrome, inverser
+from app.outils.texte import compter_mots, compter_voyelles, est_palindrome, inverser
 from app.reponse import repondre
 
 client = TestClient(app)
@@ -122,3 +122,24 @@ def test_route_inverser_sans_texte():
     r = client.get("/inverser")
     assert r.status_code == 400
     assert r.json() == repondre(erreur=PARAMETRE_INVALIDE)
+
+
+# --- compter_mots : la fonction ---
+
+
+def test_compter_mots_normal():
+    assert compter_mots("bonjour le monde") == 3
+
+
+def test_compter_mots_limite():
+    assert compter_mots("a") == 1
+    # espaces en trop, tabulation et ponctuation seule ne comptent pas
+    assert compter_mots("  bonjour   le\tmonde ! ") == 3
+    assert compter_mots("aujourd'hui") == 1
+
+
+def test_compter_mots_erreur():
+    with pytest.raises(ErreurEntree):
+        compter_mots("   ")
+    with pytest.raises(ErreurEntree):
+        compter_mots("!! ?")
