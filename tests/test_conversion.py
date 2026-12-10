@@ -71,28 +71,28 @@ def test_euros_devise_devise_inconnue():
 
 
 def test_route_euros_devise_succes():
-    reponse = client.get("/euros_devise/100?devise=USD")
+    reponse = client.get("/euros_devise?montant=100&devise=USD")
 
     assert reponse.status_code == 200
     assert reponse.json() == repondre(110.0)
 
 
 def test_route_euros_devise_montant_negatif():
-    reponse = client.get("/euros_devise/-10?devise=USD")
+    reponse = client.get("/euros_devise?montant=-10&devise=USD")
 
     assert reponse.status_code == 400
     assert reponse.json() == repondre(erreur=MONTANT_NEGATIF)
 
 
 def test_route_euros_devise_devise_inconnue():
-    reponse = client.get("/euros_devise/100?devise=XYZ")
+    reponse = client.get("/euros_devise?montant=100&devise=XYZ")
 
     assert reponse.status_code == 400
     assert reponse.json() == repondre(erreur=DEVISE_INCONNUE)
 
 
 def test_route_euros_devise_devise_absente():
-    reponse = client.get("/euros_devise/100")
+    reponse = client.get("/euros_devise?montant=100")
 
     assert reponse.status_code == 400
     assert reponse.json() == repondre(erreur=PARAMETRE_INVALIDE)
@@ -118,28 +118,28 @@ def test_km_miles_negatif():
 
 
 def test_route_km_miles():
-    reponse = client.get("/km_miles/10")
+    reponse = client.get("/km_miles?km=10")
 
     assert reponse.status_code == 200
     assert reponse.json() == repondre(6.21)
 
 
 def test_route_km_miles_negatif():
-    reponse = client.get("/km_miles/-5")
+    reponse = client.get("/km_miles?km=-5")
 
     assert reponse.status_code == 400
     assert reponse.json() == repondre(erreur=DISTANCE_NEGATIVE)
 
 
 def test_route_celsius_fahrenheit():
-    reponse = client.get("/celsius_fahrenheit/100")
+    reponse = client.get("/celsius_fahrenheit?celsius=100")
 
     assert reponse.status_code == 200
     assert reponse.json() == repondre(212.0)
 
 
 def test_route_celsius_fahrenheit_temperature_trop_basse():
-    reponse = client.get("/celsius_fahrenheit/-300")
+    reponse = client.get("/celsius_fahrenheit?celsius=-300")
 
     assert reponse.status_code == 400
     assert reponse.json() == repondre(erreur=TEMPERATURE_SOUS_ZERO_ABSOLU)
@@ -165,28 +165,28 @@ def test_kg_livres_negatif():
 
 
 def test_route_kg_livres():
-    reponse = client.get("/kg_livres/10")
+    reponse = client.get("/kg_livres?kg=10")
 
     assert reponse.status_code == 200
     assert reponse.json() == repondre(22.05)
 
 
 def test_route_kg_livres_zero():
-    reponse = client.get("/kg_livres/0")
+    reponse = client.get("/kg_livres?kg=0")
 
     assert reponse.status_code == 200
     assert reponse.json() == repondre(0.0)
 
 
 def test_route_kg_livres_negatif():
-    reponse = client.get("/kg_livres/-1")
+    reponse = client.get("/kg_livres?kg=-1")
 
     assert reponse.status_code == 400
     assert reponse.json() == repondre(erreur=MASSE_NEGATIVE)
 
 
 def test_route_kg_livres_pas_un_nombre():
-    reponse = client.get("/kg_livres/abc")
+    reponse = client.get("/kg_livres?kg=abc")
 
     assert reponse.status_code == 400
     assert reponse.json() == repondre(erreur=PARAMETRE_INVALIDE)
@@ -228,12 +228,12 @@ def test_conversion_tres_grand_nombre_fini():
 @pytest.mark.parametrize(
     "url",
     [
-        "/km_miles/nan",
-        "/km_miles/inf",
-        "/km_miles/1e400",
-        "/celsius_fahrenheit/-inf",
-        "/kg_livres/nan",
-        "/euros_devise/nan?devise=USD",
+        "/km_miles?km=nan",
+        "/km_miles?km=inf",
+        "/km_miles?km=1e400",
+        "/celsius_fahrenheit?celsius=-inf",
+        "/kg_livres?kg=nan",
+        "/euros_devise?montant=nan&devise=USD",
     ],
 )
 def test_route_conversion_nombre_non_fini(url):
@@ -244,7 +244,35 @@ def test_route_conversion_nombre_non_fini(url):
 
 
 def test_route_celsius_fahrenheit_deborde():
-    reponse = client.get("/celsius_fahrenheit/1e308")
+    reponse = client.get("/celsius_fahrenheit?celsius=1e308")
 
     assert reponse.status_code == 400
     assert reponse.json() == repondre(erreur=RESULTAT_TROP_GRAND)
+
+
+def test_route_euros_devise_montant_absent():
+    reponse = client.get("/euros_devise?devise=USD")
+
+    assert reponse.status_code == 400
+    assert reponse.json() == repondre(erreur=PARAMETRE_INVALIDE)
+
+
+def test_route_km_miles_sans_parametre():
+    reponse = client.get("/km_miles")
+
+    assert reponse.status_code == 400
+    assert reponse.json() == repondre(erreur=PARAMETRE_INVALIDE)
+
+
+def test_route_celsius_fahrenheit_sans_parametre():
+    reponse = client.get("/celsius_fahrenheit")
+
+    assert reponse.status_code == 400
+    assert reponse.json() == repondre(erreur=PARAMETRE_INVALIDE)
+
+
+def test_route_kg_livres_sans_parametre():
+    reponse = client.get("/kg_livres")
+
+    assert reponse.status_code == 400
+    assert reponse.json() == repondre(erreur=PARAMETRE_INVALIDE)

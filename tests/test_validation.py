@@ -95,27 +95,45 @@ def test_mdp_robuste_erreur():
 
 
 def test_route_mdp_robuste_normal():
-    r = client.get("/mdp_robuste", params={"mdp": "Abc12345!"})
+    r = client.post("/mdp_robuste", json={"mdp": "Abc12345!"})
     assert r.status_code == 200
-    assert r.json() == {"mdp": "Abc12345!", "resultat": True}
+    assert r.json() == repondre(True)
 
 
 def test_route_mdp_robuste_faible():
-    r = client.get("/mdp_robuste", params={"mdp": "abc"})
+    r = client.post("/mdp_robuste", json={"mdp": "abc"})
     assert r.status_code == 200
-    assert r.json() == {"mdp": "abc", "resultat": False}
+    assert r.json() == repondre(False)
+
+
+def test_route_mdp_robuste_ne_renvoie_pas_le_mot_de_passe():
+    r = client.post("/mdp_robuste", json={"mdp": "Abc12345!"})
+    assert "Abc12345!" not in r.text
 
 
 def test_route_mdp_robuste_vide():
-    r = client.get("/mdp_robuste", params={"mdp": ""})
+    r = client.post("/mdp_robuste", json={"mdp": ""})
     assert r.status_code == 400
     assert r.json() == repondre(erreur=MDP_VIDE)
 
 
-def test_route_mdp_robuste_sans_parametre():
-    r = client.get("/mdp_robuste")
+def test_route_mdp_robuste_sans_corps():
+    r = client.post("/mdp_robuste")
     assert r.status_code == 400
     assert r.json() == repondre(erreur=PARAMETRE_INVALIDE)
+
+
+def test_route_mdp_robuste_type_invalide():
+    r = client.post("/mdp_robuste", json={"mdp": 12345678})
+    assert r.status_code == 400
+    assert r.json() == repondre(erreur=PARAMETRE_INVALIDE)
+
+
+def test_route_mdp_robuste_refuse_le_get():
+    # le mot de passe ne doit plus pouvoir passer dans l'URL
+    r = client.get("/mdp_robuste", params={"mdp": "Abc12345!"})
+    assert r.status_code == 405
+    assert r.json() == repondre(erreur="Method Not Allowed")
 
 
 def test_email_valide():
